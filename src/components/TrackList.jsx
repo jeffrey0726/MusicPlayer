@@ -5,7 +5,7 @@ import { Play, Search, Library, ArrowLeft, Loader2 } from 'lucide-react';
 import './TrackList.css';
 
 const TrackList = ({ accessToken }) => {
-  const [view, setView] = useState('playlists'); // playlists, search, tracks
+  const [view, setView] = useState('search'); // search, tracks
   const [playlists, setPlaylists] = useState([]);
   const [currentPlaylist, setCurrentPlaylist] = useState(null);
   const [tracks, setTracks] = useState([]);
@@ -86,13 +86,7 @@ const TrackList = ({ accessToken }) => {
     <div className="tracklist-container animate-fade-in">
       <div className="nav-tabs">
         <button 
-          className={`tab-btn ${view === 'playlists' ? 'active' : ''}`}
-          onClick={() => setView('playlists')}
-        >
-          <Library size={18} /> Library
-        </button>
-        <button 
-          className={`tab-btn ${view === 'search' ? 'active' : ''}`}
+          className={`tab-btn active`}
           onClick={() => setView('search')}
         >
           <Search size={18} /> Search

@@ -5,9 +5,15 @@ const PlayerContext = createContext();
 export const usePlayer = () => useContext(PlayerContext);
 
 export const PlayerProvider = ({ children }) => {
-  const [currentTrack, setCurrentTrack] = useState(null);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [queue, setQueue] = useState([]);
+  const initialTrack = {
+    id: '9_068Ekk_fs',
+    title: 'YouTube Mix',
+    artist: 'Auto-generated',
+    thumbnail: 'https://i.ytimg.com/vi/9_068Ekk_fs/hqdefault.jpg'
+  };
+  const [currentTrack, setCurrentTrack] = useState(initialTrack);
+  const [isPlaying, setIsPlaying] = useState(true); // Attempt autoplay
+  const [queue, setQueue] = useState([initialTrack]);
   
   const playTrack = (track) => {
     setCurrentTrack(track);
@@ -48,7 +54,8 @@ export const PlayerProvider = ({ children }) => {
       togglePlay,
       setIsPlaying,
       playNext,
-      playPrevious
+      playPrevious,
+      setCurrentTrack
     }}>
       {children}
     </PlayerContext.Provider>

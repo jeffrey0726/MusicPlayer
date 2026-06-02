@@ -5,7 +5,7 @@ import { usePlayer } from '../store/PlayerContext';
 import './BottomPlayer.css';
 
 const BottomPlayer = () => {
-  const { currentTrack, isPlaying, setIsPlaying, playNext, playPrevious } = usePlayer();
+  const { currentTrack, isPlaying, setIsPlaying, playNext, playPrevious, setCurrentTrack } = usePlayer();
   const [player, setPlayer] = useState(null);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -24,11 +24,28 @@ const BottomPlayer = () => {
     },
   };
 
+  // Automatically start the YouTube Mix if it's our default track
+  if (currentTrack?.id === '9_068Ekk_fs') {
+    opts.playerVars.listType = 'playlist';
+    opts.playerVars.list = 'RD9_068Ekk_fs';
+  }
+
   const onReady = (event) => {
     setPlayer(event.target);
   };
 
   const onStateChange = (event) => {
+    // Sync current playing video data back to context if YouTube auto-plays the next song in a Mix
+    const videoData = event.target.getVideoData();
+    if (videoData && videoData.video_id && videoData.video_id !== currentTrack?.id) {
+      setCurrentTrack({
+        id: videoData.video_id,
+        title: videoData.title,
+        artist: videoData.author,
+        thumbnail: `https://i.ytimg.com/vi/${videoData.video_id}/hqdefault.jpg`
+      });
+    }
+
     // YT.PlayerState.PLAYING is 1
     if (event.data === 1) {
       setIsPlaying(true);
@@ -41,7 +58,11 @@ const BottomPlayer = () => {
     
     // YT.PlayerState.ENDED is 0
     if (event.data === 0) {
-      playNext();
+      if (currentTrack?.id === '9_068Ekk_fs') {
+         // Let YouTube mix auto-play next
+      } else {
+         playNext();
+      }
     }
   };
 
