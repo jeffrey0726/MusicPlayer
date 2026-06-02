@@ -1,6 +1,6 @@
 import React from 'react';
 import { useGoogleLogin } from '@react-oauth/google';
-import { X, Youtube } from 'lucide-react';
+import { X, Play } from 'lucide-react';
 
 const LoginModal = ({ onSuccess, onClose }) => {
   const login = useGoogleLogin({
@@ -25,7 +25,7 @@ const LoginModal = ({ onSuccess, onClose }) => {
           style={{ justifyContent: 'center', marginTop: '10px' }}
           onClick={() => login()}
         >
-          <Youtube size={20} />
+          <Play size={20} />
           Sign in with Google
         </button>
 
