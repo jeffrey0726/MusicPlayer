@@ -46,12 +46,12 @@ const BottomPlayer = () => {
       });
     }
 
-    // YT.PlayerState.PLAYING is 1
+    // YT.PlayerState.PLAYING is 1, PAUSED is 2, ENDED is 0
     if (event.data === 1) {
       setIsPlaying(true);
       setDuration(event.target.getDuration());
       startProgressTracking(event.target);
-    } else {
+    } else if (event.data === 2 || event.data === 0) {
       setIsPlaying(false);
       stopProgressTracking();
     }
