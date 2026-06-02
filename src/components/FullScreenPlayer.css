@@ -1,0 +1,232 @@
+.full-screen-player {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 40px 20px 40px 20px;
+  z-index: 10;
+}
+
+.aura-background {
+  position: absolute;
+  top: -20%;
+  left: -20%;
+  width: 140%;
+  height: 140%;
+  background-size: cover;
+  background-position: center;
+  filter: blur(80px) saturate(200%) opacity(0.5);
+  z-index: -1;
+  transition: background-image 1s ease-in-out;
+  pointer-events: none;
+}
+
+.aura-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(to bottom, rgba(10, 10, 12, 0.2) 0%, rgba(10, 10, 12, 0.9) 100%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Top bar */
+.player-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--text-primary);
+  z-index: 2;
+}
+
+.player-top-bar h3 {
+  font-size: 1rem;
+  font-weight: 500;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--text-secondary);
+}
+
+/* Vinyl Record Container */
+.record-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+
+.vinyl-record {
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: #0f0f0f;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), inset 0 0 0 12px #1a1a1a;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+
+/* Grooves */
+.vinyl-record::before {
+  content: '';
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  right: 15px;
+  bottom: 15px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.05);
+}
+
+.vinyl-record::after {
+  content: '';
+  position: absolute;
+  top: 40px;
+  left: 40px;
+  right: 40px;
+  bottom: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.album-art {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  z-index: 2;
+  box-shadow: 0 0 15px rgba(0,0,0,0.6);
+  border: 4px solid #1a1a1a;
+}
+
+.album-art-hole {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: #0a0a0c;
+  border-radius: 50%;
+  z-index: 3;
+}
+
+/* Controls section */
+.player-controls-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  z-index: 2;
+  padding: 0 10px;
+}
+
+.track-info-center {
+  text-align: left;
+}
+
+.track-info-center h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-info-center p {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Progress bar */
+.progress-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.progress-bar {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+.progress-bar::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(to right, #fff var(--progress), transparent var(--progress));
+  border-radius: 2px;
+}
+
+.progress-bar::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 14px;
+  width: 14px;
+  border-radius: 50%;
+  background: #fff;
+  margin-top: -5px;
+  box-shadow: 0 0 10px rgba(255,255,255,0.8);
+}
+
+.time-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+/* Big playback controls */
+.playback-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+}
+
+.play-btn-large {
+  width: 72px;
+  height: 72px;
+  background: #fff;
+  color: #000;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 10px 20px rgba(255, 255, 255, 0.2);
+}
+
+.play-btn-large:hover {
+  transform: scale(1.05);
+  box-shadow: 0 15px 25px rgba(255, 255, 255, 0.3);
+}
+
+.play-btn-large:active {
+  transform: scale(0.95);
+}
+
+.hidden-player {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}

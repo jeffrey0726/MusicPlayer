@@ -1,10 +1,10 @@
 import React, { useState, useRef, useEffect } from 'react';
 import YouTube from 'react-youtube';
-import { Play, Pause, SkipBack, SkipForward, Volume2 } from 'lucide-react';
+import { Play, Pause, SkipBack, SkipForward, ChevronDown, MoreHorizontal } from 'lucide-react';
 import { usePlayer } from '../store/PlayerContext';
-import './BottomPlayer.css';
+import './FullScreenPlayer.css';
 
-const BottomPlayer = () => {
+const FullScreenPlayer = () => {
   const { currentTrack, isPlaying, setIsPlaying, playNext, playPrevious, setCurrentTrack } = usePlayer();
   const [player, setPlayer] = useState(null);
   const [currentTime, setCurrentTime] = useState(0);
@@ -24,7 +24,6 @@ const BottomPlayer = () => {
     },
   };
 
-  // Automatically start the YouTube Mix if it's our default track
   if (currentTrack?.id === '9_068Ekk_fs') {
     opts.playerVars.listType = 'playlist';
     opts.playerVars.list = 'RD9_068Ekk_fs';
@@ -35,7 +34,6 @@ const BottomPlayer = () => {
   };
 
   const onStateChange = (event) => {
-    // Sync current playing video data back to context if YouTube auto-plays the next song in a Mix
     const videoData = event.target.getVideoData();
     if (videoData && videoData.video_id && videoData.video_id !== currentTrack?.id) {
       setCurrentTrack({
@@ -46,7 +44,6 @@ const BottomPlayer = () => {
       });
     }
 
-    // YT.PlayerState.PLAYING is 1, PAUSED is 2, ENDED is 0
     if (event.data === 1) {
       setIsPlaying(true);
       setDuration(event.target.getDuration());
@@ -56,10 +53,9 @@ const BottomPlayer = () => {
       stopProgressTracking();
     }
     
-    // YT.PlayerState.ENDED is 0
     if (event.data === 0) {
       if (currentTrack?.id === '9_068Ekk_fs') {
-         // Let YouTube mix auto-play next
+         // Mix auto-plays next
       } else {
          playNext();
       }
@@ -102,59 +98,80 @@ const BottomPlayer = () => {
   };
 
   const formatTime = (time) => {
-    if (isNaN(time)) return '0:00';
+    if (isNaN(time) || time < 0) return '0:00';
     const mins = Math.floor(time / 60);
     const secs = Math.floor(time % 60);
     return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
   };
 
-  if (!currentTrack) {
-    return null;
-  }
+  if (!currentTrack) return null;
 
   const progressPercent = duration > 0 ? (currentTime / duration) * 100 : 0;
+  const thumbnailUrl = currentTrack.thumbnail;
 
   return (
-    <div className="bottom-player glass-panel animate-fade-in">
-      <div className="progress-bar-container">
-        <input 
-          type="range" 
-          className="progress-bar" 
-          min="0" 
-          max={duration || 100} 
-          value={currentTime} 
-          onChange={handleSeek}
-          style={{ '--progress': `${progressPercent}%` }}
-        />
+    <div className="full-screen-player animate-fade-in">
+      {/* Dynamic Background Aura */}
+      <div 
+        className="aura-background" 
+        style={{ backgroundImage: `url(${thumbnailUrl})` }}
+      />
+      <div className="aura-overlay" />
+
+      {/* Top Bar */}
+      <div className="player-top-bar">
+        <button className="btn-icon">
+          <ChevronDown size={28} />
+        </button>
+        <h3>Now Playing</h3>
+        <button className="btn-icon">
+          <MoreHorizontal size={28} />
+        </button>
       </div>
-      
-      <div className="player-content">
-        <div className="track-info">
-          <img src={currentTrack.thumbnail} alt={currentTrack.title} className="track-thumb-large" />
-          <div className="track-details-player">
-            <h4 dangerouslySetInnerHTML={{ __html: currentTrack.title }}></h4>
-            <p>{currentTrack.artist}</p>
+
+      {/* Center Record Vinyl */}
+      <div className="record-container">
+        <div className={`vinyl-record ${isPlaying ? 'spinning' : 'spinning paused'}`}>
+          <img src={thumbnailUrl} alt={currentTrack.title} className="album-art" />
+          <div className="album-art-hole" />
+        </div>
+      </div>
+
+      {/* Controls & Track Info */}
+      <div className="player-controls-section">
+        <div className="track-info-center">
+          <h2 dangerouslySetInnerHTML={{ __html: currentTrack.title }}></h2>
+          <p>{currentTrack.artist}</p>
+        </div>
+
+        <div className="progress-container">
+          <input 
+            type="range" 
+            className="progress-bar" 
+            min="0" 
+            max={duration || 100} 
+            value={currentTime} 
+            onChange={handleSeek}
+            style={{ '--progress': `${progressPercent}%` }}
+          />
+          <div className="time-row">
+            <span>{formatTime(currentTime)}</span>
+            <span>{formatTime(duration)}</span>
           </div>
         </div>
 
-        <div className="player-controls">
+        <div className="playback-buttons">
           <button className="btn-icon" onClick={playPrevious}>
-            <SkipBack size={24} />
+            <SkipBack size={32} />
           </button>
           
-          <button className="btn-icon play-btn" onClick={handlePlayPause}>
-            {isPlaying ? <Pause size={28} fill="currentColor" /> : <Play size={28} fill="currentColor" />}
+          <button className="play-btn-large" onClick={handlePlayPause}>
+            {isPlaying ? <Pause size={32} fill="currentColor" /> : <Play size={32} fill="currentColor" style={{ marginLeft: '4px' }} />}
           </button>
           
           <button className="btn-icon" onClick={playNext}>
-            <SkipForward size={24} />
+            <SkipForward size={32} />
           </button>
-        </div>
-
-        <div className="time-info">
-          <span>{formatTime(currentTime)}</span>
-          <span> / </span>
-          <span>{formatTime(duration)}</span>
         </div>
       </div>
 
@@ -170,4 +187,4 @@ const BottomPlayer = () => {
   );
 };
 
-export default BottomPlayer;
+export default FullScreenPlayer;
